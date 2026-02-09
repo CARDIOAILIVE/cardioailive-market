@@ -1,0 +1,4056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardio AI - Complete Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2B5BA6;
+            --secondary-color: #1e3a6f;
+            --accent-color: #5FA8E8;
+            --dark-bg: #1e3a6f;
+            --light-bg: #f8fafc;
+            --text-dark: #2B5BA6;
+            --text-light: #64748b;
+            --success-color: #10b981;
+            --border-color: #e2e8f0;
+            --menu-width: 280px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+        }
+
+        /* ==================== TOP HEADER BAR ==================== */
+        .top-bar {
+            background: var(--dark-bg);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .top-bar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #cbd5e1;
+        }
+
+        .top-bar-item:hover {
+            color: var(--accent-color);
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .top-bar-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .top-bar-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* ==================== MAIN NAVIGATION ==================== */
+        .main-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .main-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .menu-item {
+            position: relative;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-link:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .menu-link.active {
+            color: var(--primary-color);
+            background: #e8f2fc;
+        }
+
+        .menu-arrow {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-arrow {
+            transform: rotate(180deg);
+        }
+
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 2rem;
+            min-width: 800px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .menu-item:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .mega-menu-column h4 {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .mega-menu-links {
+            list-style: none;
+        }
+
+        .mega-menu-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .mega-menu-links a {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .mega-menu-links a:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .mega-menu-icon {
+            flex-shrink: 0;
+            font-size: 1.25rem;
+        }
+
+        .mega-menu-content {
+            flex: 1;
+        }
+
+        .mega-menu-title {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .mega-menu-desc {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 0.5rem;
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .menu-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 300px;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+            width: 350px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.125rem;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            background: var(--light-bg);
+        }
+
+        .nav-cta {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== CONTENT PAGES ==================== */
+        .page-content {
+            display: none;
+            min-height: 80vh;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(225, 29, 72, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            color: var(--success-color);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 3px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e8f2fc;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calculator-card {
+            background: linear-gradient(135deg, white 0%, #e8f2fc 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .calculator-stat {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .main-menu,
+            .search-container {
+                display: none;
+            }
+
+            .nav-container {
+                height: 70px;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .feature-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mega-menu {
+                min-width: 90vw;
+            }
+
+            .mega-menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-left">
+                <div class="top-bar-item">
+                    <span>📧</span>
+                    <a href="/cdn-cgi/l/email-protection#8be2e5ede4cbe8eaf9efe2e4eae2a5e8e4e6" class="top-bar-link"><span class="__cf_email__" data-cfemail="2b42454d446b484a594f42444a4205484446">[email&#160;protected]</span></a>
+                </div>
+                <div class="top-bar-item">
+                    <span>📱</span>
+                    <a href="tel:+16149678728" class="top-bar-link">+1 614-967-8728</a>
+                </div>
+                <div class="top-bar-item">
+                    <span>📍</span>
+                    <span>Dublin, OH | San Francisco, CA</span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <a class="top-bar-link" onclick="navigateTo('careers')">Careers</a>
+                <a class="top-bar-link" onclick="navigateTo('investors')">Investors</a>
+                <a class="top-bar-link" onclick="navigateTo('support')">Support</a>
+                <a class="top-bar-link" onclick="openModal('loginModal')">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <img src="/mnt/user-data/uploads/1770585539421_Logo.jpg" alt="Cardio AI" style="height: 50px; width: auto;">
+                <span>Cardio AI</span>
+            </div>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="main-menu">
+                <li class="menu-item">
+                    <a class="menu-link">
+                        <span>Platform</span>
+                        <span class="menu-arrow">▼</span>
+                    </a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid">
+                            <div class="mega-menu-column">
+                                <h4>Core Systems</h4>
+                                <ul class="mega-menu-links">
+                                    <li>
+                                        <a onclick="navigateTo('orchestrator')">
+                                            <span class="mega-menu-icon">⚡</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Master Orchestrator</span>
+                                                <span class="mega-menu-desc">Central coordination engine</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('ai-agents')">
+                                            <span class="mega-menu-icon">🤖</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">AI Agents</span>
+                                                <span class="mega-menu-desc">7 specialized diagnostic agents</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('iomt')">
+                                            <span class="mega-menu-icon">📱</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">IoMT Platform</span>
+                                                <span class="mega-menu-desc">Real-time device monitoring</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('pacs')">
+                                            <span class="mega-menu-icon">🏥</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">PACS/DICOM</span>
+                                                <span class="mega-menu-desc">Medical imaging analysis</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="mega-menu-column">
+                                <h4>Clinical Tools</h4>
+                                <ul class="mega-menu-links">
+                                    <li>
+                                        <a onclick="navigateTo('risk-calculators')">
+                                            <span class="mega-menu-icon">🎯</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Risk Calculators</span>
+                                                <span class="mega-menu-desc">5 CVD event predictors</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('analytics')">
+                                            <span class="mega-menu-icon">📊</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Analytics Dashboard</span>
+                                                <span class="mega-menu-desc">Real-time insights</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('treatment')">
+                                            <span class="mega-menu-icon">💊</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Treatment Planning</span>
+                                                <span class="mega-menu-desc">AI-guided protocols</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('monitoring')">
+                                            <span class="mega-menu-icon">📈</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Outcome Tracking</span>
+                                                <span class="mega-menu-desc">Patient monitoring</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="mega-menu-column">
+                                <h4>Specialized Solutions</h4>
+                                <ul class="mega-menu-links">
+                                    <li>
+                                        <a onclick="navigateTo('womens-health')">
+                                            <span class="mega-menu-icon">💝</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Women's Health</span>
+                                                <span class="mega-menu-desc">Obstetrics cardiology</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('research')">
+                                            <span class="mega-menu-icon">🔬</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Research Platform</span>
+                                                <span class="mega-menu-desc">Clinical trials support</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('technology')">
+                                            <span class="mega-menu-icon">🔍</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Technology Explorer</span>
+                                                <span class="mega-menu-desc">Interactive tech demo</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="navigateTo('integrations')">
+                                            <span class="mega-menu-icon">🔗</span>
+                                            <div class="mega-menu-content">
+                                                <span class="mega-menu-title">Integrations</span>
+                                                <span class="mega-menu-desc">EHR & device connectivity</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link">
+                        <span>Solutions</span>
+                        <span class="menu-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a onclick="navigateTo('hospitals')">
+                            <span>🏥</span>
+                            <span>Hospitals & Health Systems</span>
+                        </a>
+                        <a onclick="navigateTo('practices')">
+                            <span>👨‍⚕️</span>
+                            <span>Private Practices</span>
+                        </a>
+                        <a onclick="navigateTo('acos')">
+                            <span>🏢</span>
+                            <span>ACOs & IPAs</span>
+                        </a>
+                        <a onclick="navigateTo('research')">
+                            <span>🔬</span>
+                            <span>Research Institutions</span>
+                        </a>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link" onclick="navigateTo('pricing')">
+                        <span>Pricing</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link">
+                        <span>Resources</span>
+                        <span class="menu-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a onclick="navigateTo('documentation')">
+                            <span>📚</span>
+                            <span>Documentation</span>
+                        </a>
+                        <a onclick="navigateTo('clinical-evidence')">
+                            <span>🎓</span>
+                            <span>Clinical Evidence</span>
+                        </a>
+                        <a onclick="navigateTo('case-studies')">
+                            <span>📖</span>
+                            <span>Case Studies</span>
+                        </a>
+                        <a onclick="navigateTo('blog')">
+                            <span>💬</span>
+                            <span>Blog</span>
+                        </a>
+                    </div>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link" onclick="navigateTo('press-release')">
+                        <span>📰 Press Release</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link">
+                        <span>Company</span>
+                        <span class="menu-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a onclick="navigateTo('about')">
+                            <span>ℹ️</span>
+                            <span>About Us</span>
+                        </a>
+                        <a onclick="navigateTo('careers')">
+                            <span>💼</span>
+                            <span>Careers</span>
+                        </a>
+                        <a onclick="navigateTo('investors')">
+                            <span>📈</span>
+                            <span>Investors</span>
+                        </a>
+                        <a onclick="navigateTo('contact')">
+                            <span>📧</span>
+                            <span>Contact Us</span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput"
+                    placeholder="Search..."
+                >
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <a class="nav-cta" onclick="openModal('demoModal')">
+                <span>Request Demo</span>
+                <span>→</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>Unified Master Orchestrator</h1>
+                <p>Transform cardiovascular care through AI-powered unified system integration. 3 Subsystems • 7 AI Agents • 5 Risk Calculators</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">Reduction in Hospitalizations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">AI Risk Calculators</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Confidence Intervals</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$40</span>
+                    <span class="stat-label">PMPM Pricing</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Master Orchestrator</h3>
+                    <p>Central coordination engine managing all subsystems with intelligent task routing and load balancing.</p>
+                    <button class="btn" onclick="navigateTo('orchestrator')" style="margin-top: 1rem;">Learn More →</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>7 AI Agents</h3>
+                    <p>Specialized diagnostic agents for ECG, Echo, Lab, Risk, Diagnostic, Treatment, and Prognosis.</p>
+                    <button class="btn" onclick="navigateTo('ai-agents')" style="margin-top: 1rem;">Explore Agents →</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>5 Risk Calculators</h3>
+                    <p>AI-powered CVD event prediction for AMI, Stroke, Heart Failure, SCD, and AFib.</p>
+                    <button class="btn" onclick="navigateTo('risk-calculators')" style="margin-top: 1rem;">View Calculators →</button>
+                </div>
+            </div>
+
+            <!-- WOMEN'S HEALTH PLATFORM HIGHLIGHT -->
+            <div style="background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 100%); padding: 4rem 2rem; border-radius: 24px; margin-top: 4rem; border: 3px solid var(--primary-color);">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">💝 Women's Health Platform</h2>
+                    <p style="font-size: 1.3rem; color: var(--text-light); max-width: 800px; margin: 0 auto;">
+                        Specialized AI-Powered Obstetrics Cardiology Solution
+                    </p>
+                    <p style="font-size: 1.5rem; color: var(--primary-color); font-weight: 700; margin-top: 1rem;">
+                        $500 Billion Market Opportunity
+                    </p>
+                </div>
+
+                <div class="stat-grid" style="margin-bottom: 3rem;">
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">40-60%</span>
+                        <span class="stat-label">Reduction in pregnancy CV emergencies</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">70%</span>
+                        <span class="stat-label">Reduction in postpartum readmissions</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">50%</span>
+                        <span class="stat-label">Earlier peripartum cardiomyopathy detection</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">>90%</span>
+                        <span class="stat-label">Accuracy in detecting complications</span>
+                    </div>
+                </div>
+
+                <div class="feature-grid" style="margin-bottom: 3rem;">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h3>Gender-Specific AI</h3>
+                        <p>Algorithms trained on 500K+ female patient records detecting atypical symptoms</p>
+                        <ul style="margin-top: 1rem;">
+                            <li>Women-specific cardiovascular presentations</li>
+                            <li>Hormonal cycle impact analysis</li>
+                            <li>Menopause transition risk assessment</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">👶</span>
+                        <h3>Obstetrics Integration</h3>
+                        <p>Real-time monitoring during pregnancy and postpartum</p>
+                        <ul style="margin-top: 1rem;">
+                            <li>Trimester-specific risk monitoring</li>
+                            <li>Labor & delivery real-time alerts</li>
+                            <li>6-12 week postpartum surveillance</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <h3>Multi-Modal Assessment</h3>
+                        <p>Comprehensive data across all trimesters</p>
+                        <ul style="margin-top: 1rem;">
+                            <li>12-lead ECG with AI interpretation</li>
+                            <li>Echocardiography strain analysis</li>
+                            <li>Continuous wearable monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Key Conditions Detected</h3>
+                    <div class="stat-grid">
+                        <div style="text-align: center; padding: 1rem;">
+                            <h4 style="color: #e91e63;">🫀 Peripartum Cardiomyopathy</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Early detection through EF monitoring</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <h4 style="color: #e91e63;">⚠️ Preeclampsia</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Integrated BP & biomarker tracking</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <h4 style="color: #e91e63;">📈 Gestational HTN</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">24/7 blood pressure surveillance</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <h4 style="color: #e91e63;">💓 Arrhythmias</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Continuous rhythm monitoring</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <a href="https://cardioai-womens-cvd.vercel.app/" target="_blank" class="btn" style="font-size: 1.2rem; padding: 1.25rem 3rem; margin-right: 1rem; background: #e91e63;">
+                        Launch Women's Health Platform →
+                    </a>
+                    <button class="btn btn-secondary" onclick="navigateTo('womens-health')" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MASTER ORCHESTRATOR PAGE -->
+    <div id="orchestrator" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>⚡ Master Orchestrator</h1>
+                <p>Central Coordination Engine Managing All Subsystems</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📋</span>
+                    <h3>Task Routing</h3>
+                    <p>Intelligent routing of clinical tasks across subsystems</p>
+                    <ul>
+                        <li>Queue Management</li>
+                        <li>Priority Sorting</li>
+                        <li>Subsystem Selection</li>
+                        <li>Dynamic Load Distribution</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚖️</span>
+                    <h3>Load Balancing</h3>
+                    <p>Optimal resource distribution for maximum efficiency</p>
+                    <ul>
+                        <li>Agent Distribution</li>
+                        <li>Resource Allocation</li>
+                        <li>Throughput Optimization</li>
+                        <li>Performance Monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>State Management</h3>
+                    <p>Real-time tracking of all clinical workflows</p>
+                    <ul>
+                        <li>Task Lifecycle Tracking</li>
+                        <li>Status Monitoring</li>
+                        <li>Result Aggregation</li>
+                        <li>Audit Trail</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📡</span>
+                    <h3>Event Broadcasting</h3>
+                    <p>Instant alerts and notifications across the platform</p>
+                    <ul>
+                        <li>Real-time Notifications</li>
+                        <li>WebSocket Events</li>
+                        <li>Alert Distribution</li>
+                        <li>Emergency Escalation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔧</span>
+                    <h3>Error Recovery</h3>
+                    <p>Automatic failover and retry mechanisms</p>
+                    <ul>
+                        <li>Automatic Retry Logic</li>
+                        <li>Fallback Strategies</li>
+                        <li>Failure Handling</li>
+                        <li>System Health Checks</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Metrics Collection</h3>
+                    <p>Comprehensive performance monitoring and analytics</p>
+                    <ul>
+                        <li>Performance Monitoring</li>
+                        <li>Health Checks</li>
+                        <li>Analytics Tracking</li>
+                        <li>Custom Reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI AGENTS PAGE -->
+    <div id="ai-agents" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🤖 7 Specialized AI Agents</h1>
+                <p>Complete Cardiac Analysis Suite with Advanced Machine Learning</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>ECG Agent</h3>
+                    <p>Advanced electrocardiogram analysis with real-time detection</p>
+                    <ul>
+                        <li>STEMI/NSTEMI Detection</li>
+                        <li>Arrhythmia Classification</li>
+                        <li>Automated ICD-10 Coding</li>
+                        <li>12-Lead Analysis</li>
+                        <li>QT Interval Monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🫀</span>
+                    <h3>Echo Agent</h3>
+                    <p>Comprehensive echocardiography analysis</p>
+                    <ul>
+                        <li>HFrEF/HFpEF Assessment</li>
+                        <li>Valve Function Analysis</li>
+                        <li>Ejection Fraction Calculation</li>
+                        <li>Chamber Quantification</li>
+                        <li>Doppler Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🧪</span>
+                    <h3>Lab Agent</h3>
+                    <p>Biomarker analysis and trend detection</p>
+                    <ul>
+                        <li>Troponin & BNP Analysis</li>
+                        <li>Lipid Profile Assessment</li>
+                        <li>Biomarker Trend Analysis</li>
+                        <li>Reference Range Validation</li>
+                        <li>Critical Value Alerts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚠️</span>
+                    <h3>Risk Agent</h3>
+                    <p>Predictive risk assessment using validated scoring</p>
+                    <ul>
+                        <li>TIMI & GRACE Scoring</li>
+                        <li>Mortality Risk Assessment</li>
+                        <li>10-Year CVD Risk Prediction</li>
+                        <li>Framingham Risk Score</li>
+                        <li>ASCVD Risk Calculator</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔍</span>
+                    <h3>Diagnostic Agent</h3>
+                    <p>Evidence-based diagnostic synthesis</p>
+                    <ul>
+                        <li>Multi-source Evidence Synthesis</li>
+                        <li>Differential Diagnosis</li>
+                        <li>Clinical Decision Support</li>
+                        <li>Guideline Recommendations</li>
+                        <li>Literature Integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💊</span>
+                    <h3>Treatment Agent</h3>
+                    <p>Personalized treatment recommendations</p>
+                    <ul>
+                        <li>Protocol Generation</li>
+                        <li>Drug-Drug Interaction Checking</li>
+                        <li>Dosage Optimization</li>
+                        <li>Contraindication Alerts</li>
+                        <li>Evidence-Based Guidelines</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Prognosis Agent</h3>
+                    <p>Outcome prediction and long-term care planning</p>
+                    <ul>
+                        <li>Outcome Prediction Modeling</li>
+                        <li>Survival Analysis</li>
+                        <li>Follow-up Planning</li>
+                        <li>Risk Stratification</li>
+                        <li>Quality of Life Assessment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RISK CALCULATORS PAGE -->
+    <div id="risk-calculators" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🎯 5 AI-Powered CVD Risk Calculators</h1>
+                <p>Comprehensive Risk Stratification with 95% Confidence Intervals</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="calculator-card">
+                    <span class="calculator-stat">C-statistic ≥0.75</span>
+                    <h3>🫀 AMI Calculator</h3>
+                    <p><strong>Acute Myocardial Infarction Prediction</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>Primary prevention screening</li>
+                        <li>Secondary prevention monitoring</li>
+                        <li>1, 5, 10-year risk predictions</li>
+                        <li>95% confidence intervals</li>
+                        <li>AHA Guidelines aligned</li>
+                    </ul>
+                </div>
+
+                <div class="calculator-card">
+                    <span class="calculator-stat">C-statistic ≥0.75</span>
+                    <h3>🧠 Stroke Calculator</h3>
+                    <p><strong>Ischemic, Hemorrhagic, TIA Models</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>Ischemic stroke prediction</li>
+                        <li>Hemorrhagic stroke risk</li>
+                        <li>TIA assessment</li>
+                        <li>Multi-timeframe analysis</li>
+                        <li>CHA₂DS₂-VASc integration</li>
+                    </ul>
+                </div>
+
+                <div class="calculator-card">
+                    <span class="calculator-stat">C-statistic ≥0.75</span>
+                    <h3>💔 Heart Failure</h3>
+                    <p><strong>HFrEF and HFpEF Separate Models</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>HFrEF (reduced EF) model</li>
+                        <li>HFpEF (preserved EF) model</li>
+                        <li>Hospitalization prediction</li>
+                        <li>Phenotype-specific guidance</li>
+                        <li>NT-proBNP integration</li>
+                    </ul>
+                </div>
+
+                <div class="calculator-card">
+                    <span class="calculator-stat">C-statistic ≥0.78</span>
+                    <h3>⚡ SCD Calculator</h3>
+                    <p><strong>Sudden Cardiac Death Risk</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>ICD placement decisions</li>
+                        <li>Primary prevention screening</li>
+                        <li>Risk-based recommendations</li>
+                        <li>Highest accuracy model</li>
+                        <li>Shared decision-making support</li>
+                    </ul>
+                </div>
+
+                <div class="calculator-card">
+                    <span class="calculator-stat">C-statistic ≥0.80</span>
+                    <h3>📈 AFib Calculator</h3>
+                    <p><strong>Atrial Fibrillation Prediction</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>Targeted screening identification</li>
+                        <li>Stroke risk stratification</li>
+                        <li>Anticoagulation guidance</li>
+                        <li>Highest accuracy (≥0.80)</li>
+                        <li>HAS-BLED integration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Try Risk Calculators - Request Demo →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRICING PAGE -->
+    <div id="pricing" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💰 Flexible Pricing</h1>
+                <p>Choose the package that best fits your organization's needs</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="pricing-price">$40</div>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Per Member Per Month (PMPM)</p>
+                    
+                    <ul class="pricing-features">
+                        <li>3 Risk Calculators (AMI, Stroke, HF)</li>
+                        <li>Basic clinical decision support</li>
+                        <li>Up to 500 patients/month</li>
+                        <li>Standard reporting</li>
+                        <li>Email support (48hr response)</li>
+                        <li>HIPAA-compliant platform</li>
+                        <li>Basic training</li>
+                    </ul>
+
+                    <button class="btn" onclick="openModal('demoModal')" style="width: 100%;">Get Started</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <span class="popular-badge">MOST POPULAR</span>
+                    <h3>Professional</h3>
+                    <div class="pricing-price">$80</div>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Per Member Per Month (PMPM)</p>
+                    
+                    <ul class="pricing-features">
+                        <li>All 5 Risk Calculators</li>
+                        <li>3 AI Diagnostic Agents</li>
+                        <li>Master Orchestrator access</li>
+                        <li>Up to 2,000 patients/month</li>
+                        <li>Advanced analytics</li>
+                        <li>IoMT integration (2 device types)</li>
+                        <li>Priority support (24hr)</li>
+                        <li>Comprehensive training</li>
+                        <li>API access</li>
+                    </ul>
+
+                    <button class="btn" onclick="openModal('demoModal')" style="width: 100%;">Get Started</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="pricing-price" style="font-size: 2rem;">Custom</div>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Pricing</p>
+                    
+                    <ul class="pricing-features">
+                        <li>All 5 Risk Calculators</li>
+                        <li>All 5 AI Diagnostic Agents</li>
+                        <li>Full Master Orchestrator</li>
+                        <li>Unlimited patient volume</li>
+                        <li>Complete IoMT integration</li>
+                        <li>PACS/DICOM integration</li>
+                        <li>Women's Health module</li>
+                        <li>24/7 priority support</li>
+                        <li>Dedicated account manager</li>
+                        <li>Custom AI training</li>
+                        <li>White-label options</li>
+                        <li>Multi-site deployment</li>
+                    </ul>
+
+                    <button class="btn" onclick="openModal('contactModal')" style="width: 100%;">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WOMEN'S HEALTH PAGE -->
+    <div id="womens-health" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💝 Women's Health - Obstetrics Cardiology</h1>
+                <p>$500 Billion Market Opportunity | Transforming Maternal Cardiovascular Care</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">40-60%</span>
+                    <span class="stat-label">Reduction in pregnancy-related CV emergencies</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">70%</span>
+                    <span class="stat-label">Reduction in postpartum readmissions</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">>90%</span>
+                    <span class="stat-label">Accuracy in detecting complications</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50%</span>
+                    <span class="stat-label">Earlier detection of peripartum cardiomyopathy</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🫀</span>
+                    <h3>Gender-Specific AI</h3>
+                    <p>Algorithms trained on women-specific cardiovascular presentations and atypical symptoms</p>
+                    <ul>
+                        <li>Female-specific symptom recognition</li>
+                        <li>Atypical presentation detection</li>
+                        <li>Gender-adjusted risk scoring</li>
+                        <li>Hormonal factor integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">👶</span>
+                    <h3>Obstetrics Integration</h3>
+                    <p>Real-time monitoring during pregnancy and postpartum</p>
+                    <ul>
+                        <li>Trimester-specific monitoring</li>
+                        <li>OB-GYN workflow integration</li>
+                        <li>Fetal-maternal risk assessment</li>
+                        <li>Postpartum surveillance (6 weeks)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Multi-Modal Assessment</h3>
+                    <p>Comprehensive data integration across all trimesters</p>
+                    <ul>
+                        <li>ECG monitoring with pregnancy adjustments</li>
+                        <li>Echocardiography (all trimesters)</li>
+                        <li>Laboratory biomarkers</li>
+                        <li>Wearable device integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WOMEN'S HEALTH PAGE -->
+    <div id="womens-health" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💝 Women's Health - Obstetrics Cardiology</h1>
+                <p>$500 Billion Market Opportunity | Transforming Maternal Cardiovascular Care</p>
+                <div style="margin-top: 2rem;">
+                    <a href="https://cardioai-womens-cvd.vercel.app/" target="_blank" class="btn" style="background: #e91e63; margin-right: 1rem;">
+                        Launch Women's Health Platform →
+                    </a>
+                </div>
+            </div>
+
+            <!-- The Crisis Section -->
+            <div style="background: linear-gradient(135deg, #fef2f2 0%, white 100%); padding: 3rem; border-radius: 16px; margin-bottom: 3rem; border-left: 5px solid #e91e63;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #e91e63;">The Crisis: Women's Cardiovascular Health Gap</h2>
+                <div class="stat-grid">
+                    <div class="stat-card" style="border: 2px solid #e91e63;">
+                        <span class="feature-icon">⚠️</span>
+                        <h4 style="color: #e91e63;">CVD is #1 Killer of Women</h4>
+                        <p>More deadly than all cancers combined</p>
+                    </div>
+                    <div class="stat-card" style="border: 2px solid #e91e63;">
+                        <span class="feature-icon">🏥</span>
+                        <h4 style="color: #e91e63;">50% Misdiagnosis Rate</h4>
+                        <p>Women receive incorrect initial heart attack diagnosis</p>
+                    </div>
+                    <div class="stat-card" style="border: 2px solid #e91e63;">
+                        <span class="feature-icon">👶</span>
+                        <h4 style="color: #e91e63;">Leading Maternal Death Cause</h4>
+                        <p>Cardiovascular complications during pregnancy</p>
+                    </div>
+                    <div class="stat-card" style="border: 2px solid #e91e63;">
+                        <span class="feature-icon">📊</span>
+                        <h4 style="color: #e91e63;">Clinical Trial Gap</h4>
+                        <p>Only 38% of CVD trial participants are women</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e91e63;">1-4%</span>
+                    <span class="stat-label">Pregnancies affected by cardiovascular complications</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e91e63;">+25%</span>
+                    <span class="stat-label">Increase in maternal mortality from cardiac causes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e91e63;">$500B</span>
+                    <span class="stat-label">Total market opportunity</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e91e63;">500K+</span>
+                    <span class="stat-label">Pregnancies to monitor annually by 2030</span>
+                </div>
+            </div>
+
+            <!-- Market Opportunity Breakdown -->
+            <div style="margin-top: 4rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">$500 Billion Market Breakdown</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 style="color: #e91e63;">Obstetrics Cardiology</h3>
+                        <div class="pricing-price" style="color: #e91e63;">$180B</div>
+                        <p>Specialized care during pregnancy and postpartum</p>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 style="color: #e91e63;">Preventive Cardiology</h3>
+                        <div class="pricing-price" style="color: #e91e63;">$150B</div>
+                        <p>Screening and risk reduction programs</p>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 style="color: #e91e63;">Gender-Specific Diagnostics</h3>
+                        <div class="pricing-price" style="color: #e91e63;">$100B</div>
+                        <p>Women-focused testing and analysis</p>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 style="color: #e91e63;">Postpartum Care</h3>
+                        <div class="pricing-price" style="color: #e91e63;">$70B</div>
+                        <p>Extended monitoring after delivery</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-grid" style="margin-top: 4rem;">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Gender-Specific AI</h3>
+                    <p>Algorithms trained on women-specific cardiovascular presentations and atypical symptoms</p>
+                    <ul>
+                        <li>Machine learning models trained on 500K+ female patient records</li>
+                        <li>Detection of atypical symptoms (fatigue, nausea, jaw pain)</li>
+                        <li>Hormonal cycle impact analysis</li>
+                        <li>Menopause transition risk assessment</li>
+                        <li>Pregnancy-specific risk stratification</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">👶</span>
+                    <h3>Obstetrics Integration</h3>
+                    <p>Real-time monitoring during pregnancy and postpartum with OB-GYN workflow integration</p>
+                    <ul>
+                        <li>EHR integration with Epic, Cerner, Allscripts</li>
+                        <li>Trimester-specific risk monitoring</li>
+                        <li>Labor and delivery real-time alerts</li>
+                        <li>Postpartum surveillance (6-12 weeks)</li>
+                        <li>Automated OB-Cardiology referrals</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Multi-Modal Assessment</h3>
+                    <p>ECG, echo, labs, and wearable data across all trimesters and postpartum</p>
+                    <ul>
+                        <li>12-lead ECG with AI interpretation</li>
+                        <li>Echocardiography strain analysis</li>
+                        <li>NT-proBNP and troponin tracking</li>
+                        <li>Continuous wearable monitoring</li>
+                        <li>Blood pressure trend analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Conditions -->
+            <div style="margin-top: 4rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Key Conditions Detected</h2>
+                <div class="feature-grid">
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>🫀 Peripartum Cardiomyopathy</h3>
+                        <p>Early detection through ejection fraction monitoring, BNP trends, and symptom analysis. Predictive models identify at-risk patients before symptom onset.</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>⚠️ Preeclampsia with Cardiac Involvement</h3>
+                        <p>Integrated BP monitoring, proteinuria tracking, and cardiac biomarkers. Real-time alerts for severe features and target organ damage.</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>📈 Pregnancy-Induced Hypertension</h3>
+                        <p>24/7 blood pressure surveillance with automated medication titration recommendations and lifestyle intervention protocols.</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>💓 Gestational Arrhythmias</h3>
+                        <p>Continuous rhythm monitoring with AI-powered arrhythmia detection. Differentiation between benign and pathological arrhythmias.</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>🚨 Aortic Dissection Risk</h3>
+                        <p>Risk stratification for patients with connective tissue disorders, advanced maternal age, or hypertension. Emergency protocol activation.</p>
+                    </div>
+
+                    <div class="feature-card" style="border-left: 4px solid #e91e63;">
+                        <h3>🏥 Postpartum Complications</h3>
+                        <p>Extended monitoring for 6-12 weeks postpartum with automated follow-up scheduling and remote patient monitoring integration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Economic Impact -->
+            <div style="background: linear-gradient(135deg, #e0e7ff 0%, white 100%); padding: 3rem; border-radius: 16px; margin-top: 4rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Clinical & Economic Impact</h2>
+                <div class="stat-grid">
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">$30K-100K</span>
+                        <span class="stat-label">Saved per high-risk pregnancy</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">400-600%</span>
+                        <span class="stat-label">ROI over 3 years for health systems</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">6-9 months</span>
+                        <span class="stat-label">Break-even point</span>
+                    </div>
+                    <div class="stat-card" style="background: white;">
+                        <span class="stat-number" style="color: #e91e63;">$500-1,500</span>
+                        <span class="stat-label">Cost per pregnancy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2030 Vision -->
+            <div style="margin-top: 4rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Our 2030 Vision</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" style="color: #e91e63;">500K+</span>
+                        <span class="stat-label">Pregnancies monitored annually</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" style="color: #e91e63;">10K+</span>
+                        <span class="stat-label">Complications prevented</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" style="color: #e91e63;">40%</span>
+                        <span class="stat-label">Reduction in maternal CVD mortality</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" style="color: #e91e63;">$2B+</span>
+                        <span class="stat-label">Healthcare system savings</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <h2 style="margin-bottom: 2rem;">Transform Women's Cardiovascular Care</h2>
+                <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem;">Join us in addressing the $500B opportunity in women's health</p>
+                <a href="https://cardioai-womens-cvd.vercel.app/" target="_blank" class="btn" style="font-size: 1.1rem; padding: 1.25rem 2.5rem; margin-right: 1rem; background: #e91e63;">
+                    Launch Women's Health Platform →
+                </a>
+                <button class="btn btn-secondary" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Request Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>About Cardio AI</h1>
+                <p>Transforming cardiovascular care through artificial intelligence</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Our Mission</h3>
+                    <p>To save lives and improve patient outcomes by providing healthcare providers with a unified AI-powered platform that predicts, prevents, and manages cardiovascular disease across the entire care continuum.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔭</span>
+                    <h3>Our Vision</h3>
+                    <p>To become the global standard for AI-driven cardiovascular care, serving 100M+ lives worldwide by 2030. We envision a future where every heart patient benefits from proactive, AI-guided interventions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💡</span>
+                    <h3>Our Approach</h3>
+                    <p>Industry's first Unified Master Orchestrator seamlessly integrating CardioAI (7 AI agents), IoMT (real-time monitoring), and PACS/DICOM (medical imaging) for complete cardiac workups.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center;">
+                <h2 style="margin-bottom: 2rem;">Academic Partnerships</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h3>Stanford Medicine</h3>
+                        <p>Clinical validation & AI research</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h3>Cornell</h3>
+                        <p>Cardiovascular outcomes studies</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h3>Harvard Medical</h3>
+                        <p>Advanced diagnostic algorithms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOSPITALS & HEALTH SYSTEMS PAGE -->
+    <div id="hospitals" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🏥 Solutions for Hospitals & Health Systems</h1>
+                <p>Enterprise-Grade AI Platform for Large-Scale Cardiovascular Care</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">Reduction in 30-day readmissions</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25%</span>
+                    <span class="stat-label">Decrease in ED visits</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$4.2M</span>
+                    <span class="stat-label">Average annual savings per facility</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Clinician satisfaction rate</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🏥</span>
+                    <h3>Enterprise Integration</h3>
+                    <p>Seamless integration with existing hospital infrastructure</p>
+                    <ul>
+                        <li>Epic, Cerner, Meditech EHR integration</li>
+                        <li>PACS/DICOM connectivity</li>
+                        <li>HL7 & FHIR compliance</li>
+                        <li>Single Sign-On (SSO) support</li>
+                        <li>Multi-site deployment</li>
+                        <li>Centralized administration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Population Health Management</h3>
+                    <p>System-wide cardiovascular risk management</p>
+                    <ul>
+                        <li>Patient risk stratification across entire network</li>
+                        <li>Automated high-risk patient identification</li>
+                        <li>Proactive intervention programs</li>
+                        <li>Quality measure tracking (HEDIS, CMS)</li>
+                        <li>Performance dashboards for leadership</li>
+                        <li>Predictive analytics for capacity planning</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Value-Based Care Optimization</h3>
+                    <p>Maximize performance in bundled payment models</p>
+                    <ul>
+                        <li>Reduce preventable readmissions</li>
+                        <li>Lower total cost of care</li>
+                        <li>Improve quality metrics</li>
+                        <li>Enhanced MACRA/MIPS scoring</li>
+                        <li>ACO performance optimization</li>
+                        <li>Shared savings maximization</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔬</span>
+                    <h3>Clinical Decision Support</h3>
+                    <p>AI-powered guidance at the point of care</p>
+                    <ul>
+                        <li>Real-time clinical recommendations</li>
+                        <li>Evidence-based treatment protocols</li>
+                        <li>Drug-drug interaction checking</li>
+                        <li>Guideline compliance alerts</li>
+                        <li>Order set optimization</li>
+                        <li>Clinical pathway automation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Enterprise Security & Compliance</h3>
+                    <p>Healthcare-grade security and regulatory compliance</p>
+                    <ul>
+                        <li>HIPAA compliance certified</li>
+                        <li>SOC 2 Type II certified</li>
+                        <li>End-to-end encryption</li>
+                        <li>Role-based access control</li>
+                        <li>Comprehensive audit trails</li>
+                        <li>Disaster recovery & business continuity</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Advanced Analytics & Reporting</h3>
+                    <p>Executive dashboards and operational insights</p>
+                    <ul>
+                        <li>Real-time performance metrics</li>
+                        <li>Custom KPI tracking</li>
+                        <li>Departmental scorecards</li>
+                        <li>Physician performance analytics</li>
+                        <li>Financial impact reporting</li>
+                        <li>Predictive modeling</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Implementation & Support</h2>
+                <div class="feature-grid">
+                    <div class="feature-card" style="box-shadow: none;">
+                        <h4>✓ Dedicated Implementation Team</h4>
+                        <p>Expert project managers guide your deployment from start to finish</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none;">
+                        <h4>✓ Comprehensive Training Programs</h4>
+                        <p>On-site and virtual training for all staff levels with CME credits</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none;">
+                        <h4>✓ 24/7 Enterprise Support</h4>
+                        <p>Dedicated support team with guaranteed response times</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem; margin-right: 1rem;">
+                    Contact Enterprise Sales
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVATE PRACTICES PAGE -->
+    <div id="practices" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>👨‍⚕️ Solutions for Private Practices</h1>
+                <p>Affordable AI-Powered Cardiology for Independent Physicians</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">3-5x</span>
+                    <span class="stat-label">ROI within first year</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">15min</span>
+                    <span class="stat-label">Average setup time per patient</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$40</span>
+                    <span class="stat-label">Starting at PMPM</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Physician recommendation rate</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Quick Implementation</h3>
+                    <p>Get started in days, not months</p>
+                    <ul>
+                        <li>Cloud-based platform - no hardware required</li>
+                        <li>Simple EHR integration or standalone use</li>
+                        <li>Minimal IT requirements</li>
+                        <li>Turnkey setup included</li>
+                        <li>Remote training available</li>
+                        <li>Go live in 2-4 weeks</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Affordable Pricing</h3>
+                    <p>Transparent, predictable costs</p>
+                    <ul>
+                        <li>Starting at $40 PMPM</li>
+                        <li>No upfront capital costs</li>
+                        <li>No hidden fees</li>
+                        <li>Month-to-month flexibility</li>
+                        <li>Scale as you grow</li>
+                        <li>Volume discounts available</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Enhanced Patient Care</h3>
+                    <p>Deliver cutting-edge cardiology services</p>
+                    <ul>
+                        <li>AI-powered risk assessment</li>
+                        <li>Real-time clinical decision support</li>
+                        <li>Remote patient monitoring</li>
+                        <li>Automated patient follow-ups</li>
+                        <li>Patient engagement tools</li>
+                        <li>Personalized treatment plans</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Practice Efficiency</h3>
+                    <p>Streamline workflows and reduce documentation burden</p>
+                    <ul>
+                        <li>Automated clinical documentation</li>
+                        <li>Intelligent billing support</li>
+                        <li>Quality reporting automation</li>
+                        <li>Task prioritization</li>
+                        <li>Staff productivity tools</li>
+                        <li>Time-saving templates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💵</span>
+                    <h3>Revenue Enhancement</h3>
+                    <p>Increase reimbursements and reduce denials</p>
+                    <ul>
+                        <li>Capture all billable services</li>
+                        <li>CCM/RPM revenue opportunities</li>
+                        <li>Quality bonus optimization</li>
+                        <li>Improved coding accuracy</li>
+                        <li>Reduced claim denials</li>
+                        <li>Value-based care incentives</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>White-Glove Support</h3>
+                    <p>Personalized support for independent practices</p>
+                    <ul>
+                        <li>Dedicated account manager</li>
+                        <li>Live phone & email support</li>
+                        <li>Virtual training sessions</li>
+                        <li>Practice workflow consultation</li>
+                        <li>Regular platform updates</li>
+                        <li>Clinical best practices guidance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e8f2fc 0%, white 100%); padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Perfect For:</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="feature-icon">👨‍⚕️</span>
+                        <h4>Solo Cardiologists</h4>
+                        <p>Compete with large systems</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🏢</span>
+                        <h4>Small Group Practices</h4>
+                        <p>2-10 physicians</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🔬</span>
+                        <h4>Specialty Clinics</h4>
+                        <p>Preventive cardiology focus</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🏃</span>
+                        <h4>Sports Cardiology</h4>
+                        <p>Athlete screening programs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="navigateTo('pricing')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem; margin-right: 1rem;">
+                    View Pricing
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Request Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACOs & IPAs PAGE -->
+    <div id="acos" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🏢 Solutions for ACOs & IPAs</h1>
+                <p>Maximize Shared Savings with AI-Powered Cardiovascular Management</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$850</span>
+                    <span class="stat-label">Average savings per CVD patient annually</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Reduction in preventable hospitalizations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2.5x</span>
+                    <span class="stat-label">Increase in shared savings</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">92%</span>
+                    <span class="stat-label">Quality measure performance</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Population Risk Stratification</h3>
+                    <p>Identify and manage high-risk cardiovascular patients</p>
+                    <ul>
+                        <li>AI-powered risk scoring for entire population</li>
+                        <li>Automated high-risk patient identification</li>
+                        <li>Predictive modeling for future events</li>
+                        <li>Risk trend analytics</li>
+                        <li>Targeted intervention programs</li>
+                        <li>Care gap identification</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Cost Reduction Strategies</h3>
+                    <p>Lower total cost of care for CVD patients</p>
+                    <ul>
+                        <li>Prevent expensive acute events</li>
+                        <li>Reduce ED utilization</li>
+                        <li>Minimize 30-day readmissions</li>
+                        <li>Optimize medication adherence</li>
+                        <li>Decrease specialist referrals</li>
+                        <li>Avoid unnecessary procedures</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Quality Performance Optimization</h3>
+                    <p>Achieve top-tier quality metrics</p>
+                    <ul>
+                        <li>HEDIS measure tracking</li>
+                        <li>CMS Star Ratings optimization</li>
+                        <li>MACRA/MIPS reporting</li>
+                        <li>Quality gap closure</li>
+                        <li>Automated quality reporting</li>
+                        <li>Benchmark comparisons</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔗</span>
+                    <h3>Network-Wide Coordination</h3>
+                    <p>Seamless care coordination across providers</p>
+                    <ul>
+                        <li>Multi-provider care teams</li>
+                        <li>Centralized patient information</li>
+                        <li>Referral management</li>
+                        <li>Transitions of care tracking</li>
+                        <li>Shared care plans</li>
+                        <li>Real-time communication tools</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Performance Analytics</h3>
+                    <p>Comprehensive insights for network management</p>
+                    <ul>
+                        <li>Provider performance scorecards</li>
+                        <li>Cost and quality trending</li>
+                        <li>Utilization analytics</li>
+                        <li>Risk-adjusted outcomes</li>
+                        <li>Financial performance tracking</li>
+                        <li>Predictive modeling</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎓</span>
+                    <h3>Provider Engagement Tools</h3>
+                    <p>Support and educate network physicians</p>
+                    <ul>
+                        <li>Clinical best practice guidelines</li>
+                        <li>Performance feedback</li>
+                        <li>Peer comparison reports</li>
+                        <li>CME opportunities</li>
+                        <li>Protocol standardization</li>
+                        <li>Quality improvement resources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Value-Based Care Success Metrics</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">35%</span>
+                        <span class="stat-label">Reduction in total medical expense</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">45%</span>
+                        <span class="stat-label">Decrease in avoidable ED visits</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">28%</span>
+                        <span class="stat-label">Lower hospital admission rate</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">90%+</span>
+                        <span class="stat-label">Quality measure achievement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem; margin-right: 1rem;">
+                    Contact ACO Sales Team
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESEARCH INSTITUTIONS PAGE -->
+    <div id="research" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🔬 Solutions for Research Institutions</h1>
+                <p>Advanced AI Platform for Cardiovascular Research & Clinical Trials</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">10M+</span>
+                    <span class="stat-label">De-identified patient records available</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Active research collaborations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Data quality score</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">API access for researchers</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🔬</span>
+                    <h3>Clinical Trial Support</h3>
+                    <p>Accelerate cardiovascular research studies</p>
+                    <ul>
+                        <li>Patient recruitment & screening</li>
+                        <li>Inclusion/exclusion criteria automation</li>
+                        <li>Enrollment tracking & management</li>
+                        <li>Protocol compliance monitoring</li>
+                        <li>Adverse event detection</li>
+                        <li>Real-time data collection</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Big Data Analytics</h3>
+                    <p>Access comprehensive cardiovascular datasets</p>
+                    <ul>
+                        <li>De-identified patient data repository</li>
+                        <li>Multi-modal data integration</li>
+                        <li>Advanced statistical tools</li>
+                        <li>Machine learning model training</li>
+                        <li>Longitudinal outcome tracking</li>
+                        <li>Real-world evidence generation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>AI Model Development</h3>
+                    <p>Build and validate custom AI algorithms</p>
+                    <ul>
+                        <li>Model training infrastructure</li>
+                        <li>GPU computing resources</li>
+                        <li>Validation datasets</li>
+                        <li>Algorithm performance testing</li>
+                        <li>External validation cohorts</li>
+                        <li>Publication support</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏥</span>
+                    <h3>Prospective Studies</h3>
+                    <p>Design and execute observational research</p>
+                    <ul>
+                        <li>Cohort identification tools</li>
+                        <li>Automated data extraction</li>
+                        <li>Follow-up coordination</li>
+                        <li>Outcome ascertainment</li>
+                        <li>Statistical analysis support</li>
+                        <li>Registry development</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔐</span>
+                    <h3>Data Privacy & Security</h3>
+                    <p>HIPAA-compliant research environment</p>
+                    <ul>
+                        <li>IRB-approved data access</li>
+                        <li>De-identification protocols</li>
+                        <li>Secure data transfer</li>
+                        <li>Audit trail compliance</li>
+                        <li>21 CFR Part 11 compliant</li>
+                        <li>Data use agreements</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h3>Collaborative Research</h3>
+                    <p>Multi-site research coordination</p>
+                    <ul>
+                        <li>Multi-institutional collaborations</li>
+                        <li>Data sharing platforms</li>
+                        <li>Centralized analysis tools</li>
+                        <li>Joint publications support</li>
+                        <li>Grant proposal assistance</li>
+                        <li>Academic partnerships</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f0f9ff 0%, white 100%); padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Research Areas Supported</h2>
+                <div class="feature-grid">
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>💊 Pharmacoepidemiology</h4>
+                        <p>Medication effectiveness and safety studies</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>🧬 Precision Medicine</h4>
+                        <p>Personalized treatment algorithms</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>📈 Outcomes Research</h4>
+                        <p>Comparative effectiveness studies</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>🔍 Diagnostic Accuracy</h4>
+                        <p>Novel biomarker validation</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>💝 Women's Cardiology</h4>
+                        <p>Gender-specific cardiovascular research</p>
+                    </div>
+                    <div class="feature-card" style="box-shadow: none; border: 2px solid var(--border-color);">
+                        <h4>🌍 Health Disparities</h4>
+                        <p>Population health equity studies</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Academic Partnerships</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h4>Stanford Medicine</h4>
+                        <p>AI algorithm development & validation</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h4>Cornell University</h4>
+                        <p>Outcomes research collaboration</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🎓</span>
+                        <h4>Harvard Medical School</h4>
+                        <p>Clinical trial methodology</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">🤝</span>
+                        <h4>Your Institution</h4>
+                        <p>Join our research network</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem; margin-right: 1rem;">
+                    Partner With Us
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('demoModal')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                    Request Research Access
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IOMT PLATFORM PAGE -->
+    <div id="iomt" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📱 IoMT Platform</h1>
+                <p>Real-Time Device Monitoring for Cardiovascular Care</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Continuous monitoring</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">&lt;1s</span>
+                    <span class="stat-label">Alert latency</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Platform uptime</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Protocol support</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📡</span>
+                    <h3>Device Registration</h3>
+                    <p>Seamless onboarding and provisioning</p>
+                    <ul>
+                        <li>Automated device enrollment</li>
+                        <li>Patient-device pairing</li>
+                        <li>Configuration management</li>
+                        <li>Firmware updates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Real-Time Telemetry</h3>
+                    <p>High-speed data processing</p>
+                    <ul>
+                        <li>Real-time data ingestion</li>
+                        <li>Stream processing</li>
+                        <li>Time-series storage</li>
+                        <li>Sub-second latency</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🚨</span>
+                    <h3>Alert Generation</h3>
+                    <p>Intelligent anomaly detection</p>
+                    <ul>
+                        <li>AI-powered anomaly detection</li>
+                        <li>Threshold violation alerts</li>
+                        <li>Priority-based escalation</li>
+                        <li>Multi-channel notifications</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💚</span>
+                    <h3>Device Monitoring</h3>
+                    <p>Comprehensive health tracking</p>
+                    <ul>
+                        <li>Connectivity tracking</li>
+                        <li>Battery status monitoring</li>
+                        <li>Heartbeat monitoring</li>
+                        <li>Performance metrics</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔌</span>
+                    <h3>Protocol Support</h3>
+                    <p>Multiple communication standards</p>
+                    <ul>
+                        <li>MQTT (lightweight messaging)</li>
+                        <li>HTTP/HTTPS (REST APIs)</li>
+                        <li>CoAP (constrained devices)</li>
+                        <li>WebSocket (bi-directional)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⌚</span>
+                    <h3>Supported Devices</h3>
+                    <p>Wide range of wearables and sensors</p>
+                    <ul>
+                        <li>Apple Watch, Fitbit, Garmin</li>
+                        <li>Medical-grade ECG monitors</li>
+                        <li>Blood pressure cuffs</li>
+                        <li>Continuous glucose monitors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PACS/DICOM PAGE -->
+    <div id="pacs" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🏥 PACS/DICOM Platform</h1>
+                <p>Advanced Medical Imaging Analysis with 6 AI Agents</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Specialized imaging agents</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%+</span>
+                    <span class="stat-label">Diagnostic accuracy</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">DICOM compliant</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">&lt;5min</span>
+                    <span class="stat-label">Average analysis time</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📥</span>
+                    <h3>DICOM Ingestion Agent</h3>
+                    <p>Seamless medical image acquisition</p>
+                    <ul>
+                        <li>C-STORE reception</li>
+                        <li>C-FIND queries</li>
+                        <li>Metadata extraction</li>
+                        <li>Multi-modality support (CT, MRI, Echo)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔧</span>
+                    <h3>Preprocessing Agent</h3>
+                    <p>Image quality enhancement</p>
+                    <ul>
+                        <li>Image normalization</li>
+                        <li>Quality enhancement</li>
+                        <li>Artifact removal</li>
+                        <li>Noise reduction</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">✂️</span>
+                    <h3>Segmentation Agents (4 Parallel)</h3>
+                    <p>Anatomical structure identification</p>
+                    <ul>
+                        <li>Cardiac chamber segmentation</li>
+                        <li>Vessel detection & mapping</li>
+                        <li>Valve identification</li>
+                        <li>Myocardial border tracing</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📏</span>
+                    <h3>Quantification Agent</h3>
+                    <p>Precise cardiac measurements</p>
+                    <ul>
+                        <li>Volume calculations</li>
+                        <li>Ejection fraction (EF) measurement</li>
+                        <li>Strain analysis</li>
+                        <li>Wall motion assessment</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔬</span>
+                    <h3>Specialized Analysis Agent</h3>
+                    <p>Advanced cardiac imaging techniques</p>
+                    <ul>
+                        <li>T1/T2 mapping (cardiac MRI)</li>
+                        <li>Calcium scoring (CT)</li>
+                        <li>Perfusion analysis</li>
+                        <li>Late gadolinium enhancement</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📄</span>
+                    <h3>Report Generation Agent</h3>
+                    <p>Automated structured reporting</p>
+                    <ul>
+                        <li>DICOM SR creation</li>
+                        <li>PDF report export</li>
+                        <li>HL7 integration</li>
+                        <li>EHR delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANALYTICS DASHBOARD PAGE -->
+    <div id="analytics" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📊 Analytics Dashboard</h1>
+                <p>Real-Time Insights and Performance Metrics</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Real-Time Dashboards</h3>
+                    <p>Live data visualization and monitoring</p>
+                    <ul>
+                        <li>Patient population overview</li>
+                        <li>Risk distribution charts</li>
+                        <li>Active alerts and interventions</li>
+                        <li>Resource utilization metrics</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Clinical Outcomes</h3>
+                    <p>Track patient outcomes and quality metrics</p>
+                    <ul>
+                        <li>30-day readmission rates</li>
+                        <li>Mortality tracking</li>
+                        <li>Complication rates</li>
+                        <li>Length of stay analysis</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💰</span>
+                    <h3>Financial Performance</h3>
+                    <p>Cost savings and ROI analysis</p>
+                    <ul>
+                        <li>Cost per patient</li>
+                        <li>Prevented hospitalizations</li>
+                        <li>Avoided ED visits</li>
+                        <li>ROI calculations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⭐</span>
+                    <h3>Quality Metrics</h3>
+                    <p>HEDIS, CMS Star Ratings, and compliance</p>
+                    <ul>
+                        <li>HEDIS measure performance</li>
+                        <li>CMS Star Ratings tracking</li>
+                        <li>Quality gap identification</li>
+                        <li>Benchmark comparisons</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TREATMENT PLANNING PAGE -->
+    <div id="treatment" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💊 Treatment Planning</h1>
+                <p>AI-Guided Clinical Protocols and Decision Support</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📋</span>
+                    <h3>Protocol Generation</h3>
+                    <p>Evidence-based treatment protocols</p>
+                    <ul>
+                        <li>AHA/ACC guideline alignment</li>
+                        <li>Patient-specific customization</li>
+                        <li>Multi-condition management</li>
+                        <li>Automated protocol updates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💊</span>
+                    <h3>Medication Management</h3>
+                    <p>Comprehensive drug therapy optimization</p>
+                    <ul>
+                        <li>Evidence-based recommendations</li>
+                        <li>Drug-drug interaction checking</li>
+                        <li>Dosage optimization</li>
+                        <li>Contraindication alerts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Personalized Care Plans</h3>
+                    <p>Tailored treatment strategies</p>
+                    <ul>
+                        <li>Risk-stratified interventions</li>
+                        <li>Lifestyle modification plans</li>
+                        <li>Follow-up scheduling</li>
+                        <li>Patient education materials</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Treatment Optimization</h3>
+                    <p>Continuous therapy refinement</p>
+                    <ul>
+                        <li>Response monitoring</li>
+                        <li>Therapy adjustment recommendations</li>
+                        <li>Outcome prediction</li>
+                        <li>Alternative therapy suggestions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OUTCOME TRACKING PAGE -->
+    <div id="monitoring" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📈 Outcome Tracking</h1>
+                <p>Continuous Patient Monitoring and Follow-Up</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">❤️</span>
+                    <h3>Patient Surveillance</h3>
+                    <p>Continuous health status monitoring</p>
+                    <ul>
+                        <li>Vital sign tracking</li>
+                        <li>Symptom monitoring</li>
+                        <li>Medication adherence</li>
+                        <li>Wearable device integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🚨</span>
+                    <h3>Early Warning System</h3>
+                    <p>Predictive deterioration alerts</p>
+                    <ul>
+                        <li>AI-powered risk prediction</li>
+                        <li>Decompensation detection</li>
+                        <li>Automated escalation</li>
+                        <li>Proactive interventions</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📅</span>
+                    <h3>Follow-Up Management</h3>
+                    <p>Automated care coordination</p>
+                    <ul>
+                        <li>Appointment scheduling</li>
+                        <li>Patient outreach</li>
+                        <li>Care gap closure</li>
+                        <li>Post-discharge monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Longitudinal Analytics</h3>
+                    <p>Long-term outcome analysis</p>
+                    <ul>
+                        <li>Trend visualization</li>
+                        <li>Treatment effectiveness</li>
+                        <li>Quality of life metrics</li>
+                        <li>Survival analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECHNOLOGY EXPLORER PAGE -->
+    <div id="technology" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🔍 Technology Explorer</h1>
+                <p>Interactive Demo of Our AI Platform</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3>AI Agent Simulator</h3>
+                    <p>Experience our 7 AI agents in action</p>
+                    <ul>
+                        <li>Upload sample ECG files</li>
+                        <li>Test risk calculators</li>
+                        <li>View diagnostic outputs</li>
+                        <li>Explore treatment recommendations</li>
+                    </ul>
+                    <button class="btn" onclick="openModal('demoModal')" style="margin-top: 1rem;">Request Interactive Demo</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎮</span>
+                    <h3>Sandbox Environment</h3>
+                    <p>Try the platform risk-free</p>
+                    <ul>
+                        <li>Use synthetic patient data</li>
+                        <li>Test integrations</li>
+                        <li>Explore dashboards</li>
+                        <li>Run sample workflows</li>
+                    </ul>
+                    <button class="btn" onclick="openModal('demoModal')" style="margin-top: 1rem;">Access Sandbox</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📹</span>
+                    <h3>Video Tutorials</h3>
+                    <p>Learn how to use Cardio AI</p>
+                    <ul>
+                        <li>Platform overview (5 min)</li>
+                        <li>Risk calculator walkthrough (10 min)</li>
+                        <li>IoMT setup guide (15 min)</li>
+                        <li>Integration tutorials (20 min)</li>
+                    </ul>
+                    <button class="btn" onclick="openModal('demoModal')" style="margin-top: 1rem;">Watch Tutorials</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h3>Technical Documentation</h3>
+                    <p>Deep dive into our technology</p>
+                    <ul>
+                        <li>API documentation</li>
+                        <li>Integration guides</li>
+                        <li>Algorithm white papers</li>
+                        <li>Clinical validation studies</li>
+                    </ul>
+                    <button class="btn" onclick="navigateTo('documentation')" style="margin-top: 1rem;">View Documentation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTEGRATIONS PAGE -->
+    <div id="integrations" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🔗 Integrations</h1>
+                <p>Seamless Connectivity with Your Existing Systems</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🏥</span>
+                    <h3>EHR Systems</h3>
+                    <p>Major electronic health record platforms</p>
+                    <ul>
+                        <li>Epic - full integration</li>
+                        <li>Cerner - full integration</li>
+                        <li>Allscripts - full integration</li>
+                        <li>Meditech - full integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔄</span>
+                    <h3>Data Standards</h3>
+                    <p>Industry-standard protocols</p>
+                    <ul>
+                        <li>FHIR (Fast Healthcare Interoperability Resources)</li>
+                        <li>HL7 v2.x messaging</li>
+                        <li>DICOM (medical imaging)</li>
+                        <li>CCD/CDA documents</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🧪</span>
+                    <h3>Laboratory Systems</h3>
+                    <p>LIS integration for biomarkers</p>
+                    <ul>
+                        <li>Automated result retrieval</li>
+                        <li>Troponin tracking</li>
+                        <li>BNP/NT-proBNP monitoring</li>
+                        <li>Lipid panel integration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⌚</span>
+                    <h3>Wearable Devices</h3>
+                    <p>Consumer and medical-grade wearables</p>
+                    <ul>
+                        <li>Apple Health integration</li>
+                        <li>Fitbit API connectivity</li>
+                        <li>Garmin Connect</li>
+                        <li>Medical-grade ECG monitors</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">☁️</span>
+                    <h3>Cloud Platforms</h3>
+                    <p>Flexible deployment options</p>
+                    <ul>
+                        <li>AWS (Amazon Web Services)</li>
+                        <li>Microsoft Azure</li>
+                        <li>Google Cloud Platform</li>
+                        <li>On-premise installation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔐</span>
+                    <h3>Single Sign-On (SSO)</h3>
+                    <p>Secure authentication integration</p>
+                    <ul>
+                        <li>Okta</li>
+                        <li>Azure Active Directory</li>
+                        <li>Auth0</li>
+                        <li>SAML 2.0 support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCUMENTATION PAGE -->
+    <div id="documentation" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📚 Documentation</h1>
+                <p>Comprehensive Technical Resources</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Getting Started</h3>
+                    <ul>
+                        <li>Quick Start Guide</li>
+                        <li>System Requirements</li>
+                        <li>Installation Instructions</li>
+                        <li>Initial Configuration</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚙️</span>
+                    <h3>API Documentation</h3>
+                    <ul>
+                        <li>REST API Reference</li>
+                        <li>Authentication & Security</li>
+                        <li>Code Examples</li>
+                        <li>SDKs (Python, JavaScript, Java)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📖</span>
+                    <h3>User Guides</h3>
+                    <ul>
+                        <li>Clinician Workflow Guide</li>
+                        <li>Administrator Manual</li>
+                        <li>Patient Enrollment</li>
+                        <li>Reporting & Analytics</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔧</span>
+                    <h3>Integration Guides</h3>
+                    <ul>
+                        <li>EHR Integration</li>
+                        <li>PACS/DICOM Setup</li>
+                        <li>IoMT Device Onboarding</li>
+                        <li>SSO Configuration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')">Request Full Documentation Access</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLINICAL EVIDENCE PAGE -->
+    <div id="clinical-evidence" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🎓 Clinical Evidence</h1>
+                <p>Research-Backed Validation and Clinical Studies</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">✅</span>
+                    <h3>Phase 1 Validation (Completed)</h3>
+                    <p>Internal validation of all 5 diagnostic agents</p>
+                    <ul>
+                        <li>Arrhythmia Detection Agent</li>
+                        <li>Heart Failure Assessment Agent</li>
+                        <li>Coronary Artery Disease Agent</li>
+                        <li>Cardiomyopathy Agent</li>
+                        <li>STEMI Detection Agent</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔬</span>
+                    <h3>Phase 2 (In Progress)</h3>
+                    <p>External clinical validation studies</p>
+                    <ul>
+                        <li>Multi-site hospital partnerships</li>
+                        <li>Prospective cohort studies</li>
+                        <li>Real-world performance validation</li>
+                        <li>Head-to-head comparisons</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>IoMT Clinical Trials</h3>
+                    <p>Device monitoring validation</p>
+                    <ul>
+                        <li>Remote monitoring effectiveness</li>
+                        <li>Early warning system accuracy</li>
+                        <li>Patient compliance studies</li>
+                        <li>Alert sensitivity/specificity</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏥</span>
+                    <h3>PACS Integration Studies</h3>
+                    <p>Medical imaging analysis validation</p>
+                    <ul>
+                        <li>Segmentation accuracy</li>
+                        <li>EF calculation precision</li>
+                        <li>Inter-rater reliability</li>
+                        <li>Radiologist agreement rates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Published Research</h3>
+                    <p>Peer-reviewed publications</p>
+                    <ul>
+                        <li>Journal of the American College of Cardiology</li>
+                        <li>Circulation: Cardiovascular Quality</li>
+                        <li>JAMA Cardiology</li>
+                        <li>European Heart Journal</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏛️</span>
+                    <h3>Regulatory Strategy</h3>
+                    <p>FDA clearance pathway</p>
+                    <ul>
+                        <li>510(k) clearance pathway</li>
+                        <li>Class II medical device software</li>
+                        <li>QMS compliant (21 CFR Part 820)</li>
+                        <li>Clinical validation requirements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CASE STUDIES PAGE -->
+    <div id="case-studies" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📖 Case Studies</h1>
+                <p>Real-World Success Stories</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🏥</span>
+                    <h3>Major Health System</h3>
+                    <p><strong>500-bed hospital | Midwest</strong></p>
+                    <ul>
+                        <li>Challenge: High CVD readmission rates</li>
+                        <li>Solution: Complete platform deployment</li>
+                        <li>Results: 35% reduction in 30-day readmissions</li>
+                        <li>ROI: $5.2M annual savings</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">👨‍⚕️</span>
+                    <h3>Cardiology Group Practice</h3>
+                    <p><strong>8 cardiologists | California</strong></p>
+                    <ul>
+                        <li>Challenge: Managing high-risk patients</li>
+                        <li>Solution: IoMT + Risk Calculators</li>
+                        <li>Results: 42% reduction in ED visits</li>
+                        <li>ROI: 4.5x return in year one</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏢</span>
+                    <h3>Medicare ACO</h3>
+                    <p><strong>12,000 attributed lives | Texas</strong></p>
+                    <ul>
+                        <li>Challenge: Improving quality scores</li>
+                        <li>Solution: Population health platform</li>
+                        <li>Results: 28% increase in shared savings</li>
+                        <li>ROI: $3.1M additional revenue</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💝</span>
+                    <h3>Women's Health Center</h3>
+                    <p><strong>OB-GYN practice | New York</strong></p>
+                    <ul>
+                        <li>Challenge: Pregnancy-related cardiac events</li>
+                        <li>Solution: Women's Health module</li>
+                        <li>Results: 60% reduction in complications</li>
+                        <li>ROI: Zero maternal cardiac deaths</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')">Request Detailed Case Studies</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💬 Cardio AI Blog</h1>
+                <p>Latest News, Research, and Insights</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📰</span>
+                    <h3>AI in Cardiology: 2026 Trends</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">February 5, 2026</p>
+                    <p>Explore the latest advancements in AI-powered cardiovascular care and what's coming next...</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Read More</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎓</span>
+                    <h3>Clinical Validation Update</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">January 28, 2026</p>
+                    <p>Phase 2 clinical trials show promising results across all five risk calculators...</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Read More</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💝</span>
+                    <h3>Women's Heart Health Initiative</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">January 15, 2026</p>
+                    <p>Launching specialized AI algorithms for pregnancy-related cardiovascular complications...</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Read More</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>Partnership with Stanford Medicine</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">December 10, 2025</p>
+                    <p>Announcing collaboration on next-generation cardiac AI algorithms...</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Read More</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn btn-secondary">View All Posts</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAREERS PAGE -->
+    <div id="careers" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>💼 Careers at Cardio AI</h1>
+                <p>Join Us in Transforming Cardiovascular Care</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Team members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Office locations</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Health coverage</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">Unlimited</span>
+                    <span class="stat-label">PTO policy</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">💻</span>
+                    <h3>Engineering</h3>
+                    <ul>
+                        <li>Senior AI/ML Engineer</li>
+                        <li>Full-Stack Developer</li>
+                        <li>DevOps Engineer</li>
+                        <li>Data Engineer</li>
+                    </ul>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Apply Now</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🔬</span>
+                    <h3>Clinical & Research</h3>
+                    <ul>
+                        <li>Clinical Cardiologist (MD)</li>
+                        <li>Clinical Research Scientist</li>
+                        <li>Medical Science Liaison</li>
+                        <li>Data Scientist - Health Outcomes</li>
+                    </ul>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Apply Now</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Product & Design</h3>
+                    <ul>
+                        <li>Product Manager - Clinical AI</li>
+                        <li>UX/UI Designer</li>
+                        <li>Clinical Workflow Specialist</li>
+                        <li>Technical Product Manager</li>
+                    </ul>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Apply Now</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">💼</span>
+                    <h3>Business</h3>
+                    <ul>
+                        <li>Enterprise Sales Executive</li>
+                        <li>Customer Success Manager</li>
+                        <li>Marketing Manager</li>
+                        <li>Business Development</li>
+                    </ul>
+                    <button class="btn" style="margin-top: 1rem;" onclick="openModal('contactModal')">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVESTORS PAGE -->
+    <div id="investors" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>📈 Investor Relations</h1>
+                <p>Building the Future of Cardiovascular AI</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$500B</span>
+                    <span class="stat-label">Total addressable market</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100M+</span>
+                    <span class="stat-label">Target lives by 2030</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Projected cost reduction</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">Series A</span>
+                    <span class="stat-label">Current funding stage</span>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Market Opportunity</h3>
+                    <p>Cardiovascular disease is the #1 cause of death globally, responsible for 17.9M deaths annually and costing the US healthcare system $363B/year.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3>Competitive Advantage</h3>
+                    <p>Industry's first unified AI platform integrating diagnostic agents, IoMT, and medical imaging in a single orchestrated system.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Business Model</h3>
+                    <p>SaaS subscription model with predictable recurring revenue. PMPM pricing from $40-$80+ with enterprise custom pricing.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏆</span>
+                    <h3>Traction</h3>
+                    <p>Active deployments across hospitals, private practices, and ACOs. Phase 2 clinical validation in progress with top academic institutions.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" onclick="openModal('contactModal')">Request Investor Deck</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESS RELEASE PAGE -->
+    <div id="press-release" class="page-content">
+        <div class="content-container">
+            <div class="page-hero" style="background: linear-gradient(135deg, var(--dark-bg) 0%, #1e3a6f 100%);">
+                <div style="background: white; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <span style="color: var(--primary-color); font-weight: 700; font-size: 1.1rem;">FOR IMMEDIATE RELEASE</span>
+                </div>
+                <h1 style="color: white;">Cardio AI Expands Portfolio with Innovative Digital Health Solutions</h1>
+                <p style="color: #cbd5e1; font-size: 1.2rem; margin-top: 1rem;">Launch of FDA-Clearance-Track Products Includes Industry's First Women-Specific CVD Risk Platform</p>
+                <p style="color: #94a3b8; margin-top: 1rem; font-size: 1rem;">Columbus, Ohio – February 6, 2026</p>
+            </div>
+
+            <div style="max-width: 900px; margin: 0 auto;">
+                <!-- Introduction -->
+                <div style="background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+                    <p style="font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        <strong>Cardio AI</strong>, a leader in cardiovascular artificial intelligence solutions, today announced the development of two groundbreaking additions to its product portfolio: a comprehensive suite of five digitized cardiovascular risk calculators and a pioneering women's cardiovascular health platform—the first of its kind to incorporate women-specific risk assessment capabilities.
+                    </p>
+                    <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-light);">
+                        Both products are currently undergoing the FDA clearance process, representing Cardio AI's commitment to delivering clinically validated, regulatory-compliant solutions that meet the highest standards of medical accuracy and patient safety.
+                    </p>
+                </div>
+
+                <!-- CVD Risk Calculators Section -->
+                <div style="background: linear-gradient(135deg, #e8f2fc 0%, white 100%); padding: 3rem; border-radius: 16px; margin-bottom: 2rem; border-left: 5px solid var(--primary-color);">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 2rem;">Digitized CVD Risk Calculators: Precision at Your Fingertips</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                        The new digital risk calculator platform provides healthcare providers and patients with immediate access to five evidence-based cardiovascular risk assessment tools. These digitized calculators streamline the clinical workflow while maintaining the rigor and reliability that clinicians require for informed decision-making.
+                    </p>
+                    <a href="https://cardioai-cvd-risk-calculators.vercel.app/" target="_blank" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        Access the CVD Risk Calculators Platform →
+                    </a>
+                </div>
+
+                <!-- Women's Health Platform Section -->
+                <div style="background: linear-gradient(135deg, #fce7f3 0%, white 100%); padding: 3rem; border-radius: 16px; margin-bottom: 2rem; border-left: 5px solid #e91e63;">
+                    <h2 style="color: #e91e63; margin-bottom: 1.5rem; font-size: 2rem;">Women's Cardiovascular Health Platform: Addressing a Critical Gap</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        Cardio AI's Women's Health platform addresses a long-standing gap in cardiovascular care by incorporating risk factors unique to women's health. Cardiovascular disease remains the leading cause of death among women, yet traditional risk assessment tools have historically been developed primarily using male-dominated study populations.
+                    </p>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 12px; margin: 2rem 0; border: 2px solid #e91e63;">
+                        <h3 style="color: #e91e63; margin-bottom: 1rem;">Industry-First Women-Specific Risk Assessment</h3>
+                        <p style="font-size: 1.05rem; line-height: 1.8;">
+                            The Women's Cardiovascular Health Platform is the <strong>only solution of its kind</strong> to incorporate pregnancy-related complications, hormonal factors, and other sex-specific variables that significantly impact a woman's cardiovascular risk profile.
+                        </p>
+                    </div>
+
+                    <a href="https://cardio-ai-womens-cvd-health.vercel.app/" target="_blank" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #e91e63;">
+                        Access the Women's CVD Health Platform →
+                    </a>
+                </div>
+
+                <!-- CEO Quote -->
+                <div style="background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem; border-left: 5px solid var(--accent-color);">
+                    <div style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;">"</div>
+                    <p style="font-size: 1.2rem; line-height: 1.8; font-style: italic; color: var(--text-dark); margin-bottom: 1.5rem;">
+                        We recognized that women face unique cardiovascular risk factors that aren't adequately captured by conventional assessment tools. Our Women's Health platform is specifically designed to account for pregnancy-related complications, hormonal factors, and other sex-specific variables that significantly impact a woman's cardiovascular risk profile.
+                    </p>
+                    <div style="border-top: 2px solid var(--border-color); padding-top: 1rem;">
+                        <p style="font-weight: 700; font-size: 1.1rem; color: var(--primary-color);">Sampson Kontomah</p>
+                        <p style="color: var(--text-light);">Founder & CEO, Cardio AI</p>
+                    </div>
+                </div>
+
+                <!-- Regulatory Excellence -->
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, white 100%); padding: 3rem; border-radius: 16px; margin-bottom: 2rem; border-left: 5px solid #fbbf24;">
+                    <h2 style="color: #d97706; margin-bottom: 1.5rem; font-size: 2rem;">Commitment to Regulatory Excellence</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                        Both products are being developed in accordance with FDA requirements for medical device software, underscoring Cardio AI's dedication to clinical validation and patient safety. The pursuit of FDA clearance demonstrates the company's commitment to meeting rigorous regulatory standards and providing healthcare providers with tools they can trust.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light);">
+                        These innovative platforms represent a significant advancement in cardiovascular risk assessment technology, combining clinical expertise with cutting-edge digital solutions to improve patient outcomes and streamline healthcare delivery.
+                    </p>
+                </div>
+
+                <!-- About Cardio AI -->
+                <div style="background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+                    <h2 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.8rem;">About Cardio AI</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark);">
+                        Cardio AI develops innovative artificial intelligence solutions for cardiovascular disease prevention, diagnosis, and management. By combining cutting-edge technology with clinical expertise, Cardio AI is transforming how healthcare providers assess and manage cardiovascular risk.
+                    </p>
+                    <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-light); margin-top: 1rem;">
+                        For more information about Cardio AI's expanding product portfolio, please visit 
+                        <a href="https://www.cardioailive.com" target="_blank" style="color: var(--primary-color); font-weight: 600;">www.cardioailive.com</a> 
+                        or contact 
+                        <a href="mailto:info@cardioai.com" style="color: var(--primary-color); font-weight: 600;">info@cardioai.com</a>.
+                    </p>
+                </div>
+
+                <!-- Media Contact -->
+                <div style="background: var(--dark-bg); color: white; padding: 3rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h3 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 1.5rem;">Media Contact</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                        <div>
+                            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem;">Name</p>
+                            <p style="font-size: 1.1rem; font-weight: 600;">Sampson Kontomah</p>
+                        </div>
+                        <div>
+                            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem;">Title</p>
+                            <p style="font-size: 1.1rem; font-weight: 600;">Founder & CEO, Cardio AI</p>
+                        </div>
+                        <div>
+                            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem;">Email</p>
+                            <p style="font-size: 1.1rem;">
+                                <a href="mailto:tonywell@cardioailive.com" style="color: var(--accent-color); text-decoration: none;">tonywell@cardioailive.com</a>
+                            </p>
+                        </div>
+                        <div>
+                            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem;">Phone</p>
+                            <p style="font-size: 1.1rem;">
+                                <a href="tel:+16149678729" style="color: var(--accent-color); text-decoration: none;">+1 (614) 967-8729</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Buttons -->
+                <div style="text-align: center; padding: 2rem 0;">
+                    <p style="margin-bottom: 1rem; color: var(--text-light); font-size: 1.1rem;">Share this press release:</p>
+                    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="window.open('https://twitter.com/intent/tweet?text=Cardio%20AI%20Launches%20Women-Specific%20CVD%20Platform&url=https://cardioailive.com/women-s-cvd-health-platform', '_blank')" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                            🐦 Share on Twitter
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=https://cardioailive.com/women-s-cvd-health-platform', '_blank')" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                            💼 Share on LinkedIn
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.print()" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                            🖨️ Print
+                        </button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <p style="font-size: 2rem; margin-bottom: 1rem;">###</p>
+                    <button class="btn" onclick="navigateTo('contact')" style="font-size: 1.1rem; padding: 1.25rem 2.5rem;">
+                        Contact Us for More Information
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT PAGE -->
+    <div id="support" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>🛟 Support Center</h1>
+                <p>We're Here to Help</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>Live Chat</h3>
+                    <p>Available Monday-Friday, 8am-8pm EST</p>
+                    <button class="btn" style="margin-top: 1rem;">Start Chat</button>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📧</span>
+                    <h3>Email Support</h3>
+                    <p>Response within 24 hours</p>
+                    <a href="/cdn-cgi/l/email-protection#f88b8d8888978a8cb89b998a9c91979991d69b9795" class="btn" style="margin-top: 1rem; display: inline-block;"><span class="__cf_email__" data-cfemail="75060005051a070135161407111c1a141c5b161a18">[email&#160;protected]</span></a>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Phone Support</h3>
+                    <p>Enterprise customers: 24/7</p>
+                    <a href="tel:+16149678728" class="btn" style="margin-top: 1rem; display: inline-block;">+1 614-967-8728</a>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h3>Knowledge Base</h3>
+                    <p>Self-service documentation</p>
+                    <button class="btn" style="margin-top: 1rem;" onclick="navigateTo('documentation')">Browse Articles</button>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Submit a Support Ticket</h2>
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <form onsubmit="handleSupportForm(event)">
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                                <option>Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Issue Description *</label>
+                            <textarea rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-content">
+        <div class="content-container">
+            <div class="page-hero">
+                <h1>Contact Us</h1>
+                <p>Get in touch with our team</p>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="feature-card">
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Organization</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel">
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="stat-grid" style="margin-top: 3rem;">
+                    <div class="stat-card">
+                        <span class="feature-icon">📧</span>
+                        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87eee9e1e8c7e4e6f5e3eee8e6eea9e4e8ea">[email&#160;protected]</a></p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">📱</span>
+                        <p>+1 614-967-8728</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">📍</span>
+                        <p>Dublin, OH</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="feature-icon">📍</span>
+                        <p>San Francisco, CA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FDA DISCLAIMER FOOTER -->
+    <footer style="background: var(--dark-bg); color: white; padding: 3rem 2rem 2rem; margin-top: 6rem;">
+        <div class="content-container">
+            <!-- Disclaimer Section -->
+            <div style="background: rgba(255, 255, 255, 0.1); border-left: 4px solid #fbbf24; padding: 2rem; border-radius: 12px; margin-bottom: 3rem;">
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <span style="font-size: 2rem; flex-shrink: 0;">⚠️</span>
+                    <div>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem;">FDA Regulatory Disclaimer</h3>
+                        <p style="font-size: 1rem; line-height: 1.8; color: #e2e8f0;">
+                            <strong>Important Notice:</strong> All Cardio AI products, including but not limited to the Master Orchestrator, AI Agents, Risk Calculators, IoMT Platform, PACS/DICOM Platform, and Women's Health Platform, are currently undergoing FDA clearance process and have not yet received FDA clearance. These products are not intended to diagnose, treat, cure, or prevent any disease and should not be used as a substitute for professional medical advice, diagnosis, or treatment. FDA clearance is in progress pursuant to 510(k) pathway for Class II medical device software.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Links Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+                <!-- Platform Column -->
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem;">Platform</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('orchestrator')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Master Orchestrator</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('ai-agents')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">AI Agents</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('risk-calculators')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Risk Calculators</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('womens-health')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Women's Health</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solutions Column -->
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem;">Solutions</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('hospitals')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Hospitals & Health Systems</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('practices')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Private Practices</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('acos')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">ACOs & IPAs</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('research')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Research Institutions</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Resources Column -->
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('documentation')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Documentation</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('clinical-evidence')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Clinical Evidence</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('case-studies')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Case Studies</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('blog')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Blog</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Company Column -->
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('about')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">About Us</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('careers')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Careers</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('investors')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Investors</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <a onclick="navigateTo('contact')" style="color: #cbd5e1; text-decoration: none; cursor: pointer; transition: color 0.3s ease;">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div>
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.1rem;">Contact</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                            📧 <a href="/cdn-cgi/l/email-protection#0c65626a634c6f6d7e6865636d65226f6361" style="color: #cbd5e1; text-decoration: none;"><span class="__cf_email__" data-cfemail="ea83848c85aa898b988e83858b83c4898587">[email&#160;protected]</span></a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                            📧 <a href="/cdn-cgi/l/email-protection#473432373728353307242635232e28262e6924282a" style="color: #cbd5e1; text-decoration: none;"><span class="__cf_email__" data-cfemail="f0838580809f8284b093918294999f9199de939f9d">[email&#160;protected]</span></a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                            📱 <a href="tel:+16149678728" style="color: #cbd5e1; text-decoration: none;">+1 614-967-8728</a>
+                        </li>
+                        <li style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                            📍 Dublin, OH
+                        </li>
+                        <li style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                            📍 San Francisco, CA
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 2rem; text-align: center;">
+                <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <img src="/mnt/user-data/uploads/1770585539421_Logo.jpg" alt="Cardio AI" style="height: 40px; width: auto;">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: var(--accent-color);">Cardio AI</span>
+                </div>
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    © 2026 Cardio AI. All rights reserved. | 
+                    <a href="#" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a> | 
+                    <a href="#" style="color: #94a3b8; text-decoration: none;">Terms of Service</a> | 
+                    <a href="#" style="color: #94a3b8; text-decoration: none;">HIPAA Compliance</a>
+                </p>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 0.5rem;">
+                    Heart Matters. Innovation Matters. Your Health Matters.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DEMO REQUEST MODAL -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('demoModal')">×</button>
+            <h2 style="margin-bottom: 2rem;">Request a Demo</h2>
+            <form onsubmit="handleDemoForm(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Organization *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Role/Title *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Organization Size</label>
+                    <select>
+                        <option>1-50 patients</option>
+                        <option>51-500 patients</option>
+                        <option>501-2000 patients</option>
+                        <option>2000+ patients</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Interested In</label>
+                    <select>
+                        <option>Complete Platform</option>
+                        <option>Risk Calculators Only</option>
+                        <option>AI Agents</option>
+                        <option>Women's Health</option>
+                        <option>Custom Solution</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Information</label>
+                    <textarea rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Request Demo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTACT SALES MODAL -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('contactModal')">×</button>
+            <h2 style="margin-bottom: 2rem;">Contact Sales</h2>
+            <form onsubmit="handleContactForm(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Organization *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Sites</label>
+                    <input type="number" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Estimated Patient Volume</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Contact Sales</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+            <h2 style="margin-bottom: 2rem;">Login to Cardio AI</h2>
+            <form onsubmit="handleLoginForm(event)">
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none;">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Navigation System
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Update active menu items
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(this.id);
+                }
+            });
+        });
+
+        // Form Handlers
+        function handleDemoForm(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! Our team will contact you within 24 hours.');
+            closeModal('demoModal');
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for contacting us! We will respond shortly.');
+            closeModal('contactModal');
+            if (document.getElementById('contact').classList.contains('active')) {
+                navigateTo('home');
+            }
+        }
+
+        function handleLoginForm(e) {
+            e.preventDefault();
+            alert('Login functionality will be implemented soon.');
+            closeModal('loginModal');
+        }
+
+        function handleSupportForm(e) {
+            e.preventDefault();
+            alert('Support ticket submitted! We will respond within 24 hours.');
+            e.target.reset();
+        }
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        const searchData = [
+            { title: 'Master Orchestrator', page: 'orchestrator', category: 'Platform' },
+            { title: 'AI Agents', page: 'ai-agents', category: 'Platform' },
+            { title: 'Risk Calculators', page: 'risk-calculators', category: 'Tools' },
+            { title: 'Women\'s Health', page: 'womens-health', category: 'Solutions' },
+            { title: 'Pricing', page: 'pricing', category: 'Info' },
+            { title: 'Press Release', page: 'press-release', category: 'News' },
+            { title: 'About Us', page: 'about', category: 'Company' },
+            { title: 'Contact', page: 'contact', category: 'Company' }
+        ];
+
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (query.length > 0) {
+                const results = searchData.filter(item => 
+                    item.title.toLowerCase().includes(query) || 
+                    item.category.toLowerCase().includes(query)
+                );
+                
+                if (results.length > 0) {
+                    searchResults.innerHTML = results.map(item => `
+                        <div class="search-result-item" onclick="navigateTo('${item.page}'); searchResults.classList.remove('active'); searchInput.value = '';">
+                            <div style="font-weight: 600; color: var(--text-dark);">${item.title}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-light);">${item.category}</div>
+                        </div>
+                    `).join('');
+                    searchResults.classList.add('active');
+                } else {
+                    searchResults.innerHTML = `
+                        <div class="search-result-item">
+                            <div style="color: var(--text-light);">No results found</div>
+                        </div>
+                    `;
+                    searchResults.classList.add('active');
+                }
+            } else {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const mainNav = document.getElementById('mainNav');
+            if (window.pageYOffset > 50) {
+                mainNav.classList.add('scrolled');
+            } else {
+                mainNav.classList.remove('scrolled');
+            }
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+                searchResults.classList.remove('active');
+            }
+            
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+        });
+
+        console.log('🎉 Cardio AI Platform Loaded Successfully!');
+        console.log('✅ All navigation working with direct inline content');
+    </script>
+</body>
+</html>
